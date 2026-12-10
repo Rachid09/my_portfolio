@@ -61,12 +61,12 @@ export const caseStudiesData = [
   {
     slug: "agriflow",
     title:
-      "AgriFlow: a multi-tenant ERP/CRM for agricultural organizations, built as microservices",
+      "AgriFlow: a multi-tenant ERP platform for agricultural organizations, built as event-driven microservices",
     summary:
-      "How I built the foundation of AgriFlow: a multi-tenant ERP/CRM for agricultural organizations as Spring Boot microservices, with one database per service and Keycloak, a Kafka event layer designed but not built yet, and 18 ADRs.",
-    timeline: "In progress",
+      "How I built AgriFlow: a multi-tenant ERP platform for farms, cooperatives and traders, as Spring Boot microservices with one database per service, Keycloak identity, and a Kafka event backbone fed by a Transactional Outbox.",
+    timeline: "2026",
     role: "Solo, personal project",
-    tags: ["Microservices", "Spring Boot", "Keycloak", "Architecture"],
+    tags: ["Microservices", "Spring Boot", "Kafka", "Keycloak"],
     thumbnail: "/case-studies/agriflow/thumb.png",
   },
   {
@@ -183,10 +183,10 @@ export const experiencesData = [
 
 export const projectsData = [
   {
-    title: "AgriFlow ERP (in progress)",
+    title: "AgriFlow ERP",
     description:
-      "Personal project, in progress: the foundation of a multi-tenant ERP/CRM for agricultural organizations as Java 21 / Spring Boot microservices. API gateway, Organization, Farm and CRM services, one PostgreSQL database per service, Keycloak (OAuth2 / OIDC). A Kafka broker is configured and a 12-event catalog is designed; producers and consumers are still to be implemented.",
-    tags: ["Java 21", "Spring Boot", "Microservices", "Keycloak", "PostgreSQL", "Kafka (broker only)", "Docker Compose", "Vue 3"],
+      "Multi-tenant ERP platform for agricultural organizations, built as Java 21 / Spring Boot microservices behind Spring Cloud Gateway: one PostgreSQL database per service, Keycloak (OAuth2 / OIDC), membership-based roles and invitations, and Kafka events published through a Transactional Outbox.",
+    tags: ["Java 21", "Spring Boot", "Microservices", "Kafka", "Keycloak", "PostgreSQL", "Testcontainers"],
     imageUrl: agriflowThumb,
     projectUrl: "/case-studies/agriflow/",
     githubUrl: "https://github.com/Rachid09/agriflow",

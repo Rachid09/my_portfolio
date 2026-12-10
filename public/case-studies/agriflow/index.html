@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AgriFlow — a multi-tenant ERP/CRM for agricultural organizations, built as microservices from day one | Case study</title>
-<meta name="description" content="How I built the foundation of AgriFlow: a multi-tenant ERP/CRM for agricultural organizations as Spring Boot microservices, with one database per service and Keycloak, a Kafka event layer designed but not built yet, and 18 ADRs.">
+<title>AgriFlow — a multi-tenant ERP platform for agricultural organizations, built as event-driven microservices | Case study</title>
+<meta name="description" content="How I built AgriFlow: a multi-tenant ERP platform for farms, cooperatives and traders, as Spring Boot microservices with one database per service, Keycloak identity, and a Kafka event backbone fed by a Transactional Outbox.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Rachid Ahsoune">
 <meta property="og:url" content="https://www.rachidahsoune.site/case-studies/agriflow/">
-<meta property="og:title" content="AgriFlow — a multi-tenant ERP/CRM for agricultural organizations, built as microservices from day one | Case study">
-<meta property="og:description" content="How I built the foundation of AgriFlow: a multi-tenant ERP/CRM for agricultural organizations as Spring Boot microservices, with one database per service and Keycloak, a Kafka event layer designed but not built yet, and 18 ADRs.">
+<meta property="og:title" content="AgriFlow — a multi-tenant ERP platform for agricultural organizations, built as event-driven microservices | Case study">
+<meta property="og:description" content="How I built AgriFlow: a multi-tenant ERP platform for farms, cooperatives and traders, as Spring Boot microservices with one database per service, Keycloak identity, and a Kafka event backbone fed by a Transactional Outbox.">
 <meta property="og:image" content="https://www.rachidahsoune.site/case-studies/agriflow/thumb.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AgriFlow — a multi-tenant ERP/CRM for agricultural organizations, built as microservices from day one | Case study">
-<meta name="twitter:description" content="How I built the foundation of AgriFlow: a multi-tenant ERP/CRM for agricultural organizations as Spring Boot microservices, with one database per service and Keycloak, a Kafka event layer designed but not built yet, and 18 ADRs.">
+<meta name="twitter:title" content="AgriFlow — a multi-tenant ERP platform for agricultural organizations, built as event-driven microservices | Case study">
+<meta name="twitter:description" content="How I built AgriFlow: a multi-tenant ERP platform for farms, cooperatives and traders, as Spring Boot microservices with one database per service, Keycloak identity, and a Kafka event backbone fed by a Transactional Outbox.">
 <meta name="twitter:image" content="https://www.rachidahsoune.site/case-studies/agriflow/thumb.png">
 <style>
 :root{
@@ -221,8 +221,29 @@ footer{padding:56px 0 48px;color:var(--ink-3);font-size:13.5px;text-align:center
 .flow i{font-style:normal;color:var(--ink-3)}
 @media (prefers-color-scheme: dark){.flow span.hl,.badge.final{color:var(--brand)}}
 </style>
-.panel pre{margin:0;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:none;padding:4px 2px}
-td .badge{white-space:nowrap}
+<style>
+/* AgriFlow additions: diagrams and stack map, same tokens as the template */
+.dia{width:100%;height:auto;display:block}
+.dia .bx{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.dia .bx.hl{fill:var(--brand-soft);stroke:var(--brand)}
+.dia .zone{fill:none;stroke:var(--border);stroke-dasharray:5 5}
+.dia text{fill:var(--ink);font:600 15px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.dia text.s{fill:var(--ink-3);font-weight:400;font-size:12.5px}
+.dia text.z{fill:var(--ink-3);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.dia .ln{stroke:var(--ink-3);stroke-width:1.6;fill:none}
+.dia .ln.br{stroke:var(--brand);stroke-width:2}
+.dia .ln.da{stroke-dasharray:5 4}
+.dia .ah{fill:var(--ink-3)} .dia .ah.br{fill:var(--brand)}
+.stackmap{display:grid;gap:10px;margin:8px 0 4px}
+.stackmap .row{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.stackmap .row b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-deep);padding-top:4px}
+.stackmap .row div{display:flex;flex-wrap:wrap;gap:6px}
+.stackmap .row span{font-size:13.5px;padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)}
+.stackmap .row span i{font-style:normal;color:var(--ink-3);margin-left:6px;font-size:12px}
+@media (prefers-color-scheme: dark){.stackmap .row b{color:var(--brand)}}
+@media (max-width:640px){.stackmap .row{grid-template-columns:1fr;gap:6px}}
+.scroll{overflow-x:auto}
+</style>
 </head>
 <body>
 <!-- portfolio: back link -->
@@ -234,14 +255,14 @@ td .badge{white-space:nowrap}
 <header class="hero">
   <div class="wide">
     <!-- portfolio: banner --><style>.cs-banner{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 50px rgba(0,0,0,.35);margin:24px 0 36px;position:relative;z-index:1}</style>
-    <img class="cs-banner" src="thumb.png" width="1600" height="900" alt="AgriFlow — a multi-tenant ERP/CRM built as microservices" fetchpriority="high">
+    <img class="cs-banner" src="thumb.png" width="1600" height="900" alt="AgriFlow — a multi-tenant ERP platform built as event-driven microservices" fetchpriority="high">
     <div class="brand"><span class="mark" aria-hidden="true">A</span><b>AgriFlow</b><div class="sep"></div><span>Architecture case study</span></div>
-    <h1>AgriFlow: a multi-tenant ERP/CRM for agricultural organizations, built as microservices from day one</h1>
-    <p class="lede">I skipped the monolith and started with four services, one database each, and one identity provider. The foundation is real and tested. The event layer is designed, and not built yet.</p>
+    <h1>AgriFlow: a multi-tenant ERP platform for agricultural organizations, built as event-driven microservices</h1>
+    <p class="lede">Farms, cooperatives and traders need one platform where each organization's data stays its own. I designed and built AgriFlow's core: independent Spring Boot services behind one gateway, a database per service, Keycloak for identity, and a Kafka event backbone fed by a Transactional Outbox, with the organization domain running on it end to end.</p>
     <div class="meta">
-      <div><b>Role</b>Solo: architecture, backend, frontend, infrastructure, documentation</div>
-      <div><b>Timeline</b>In progress (personal project)</div>
-      <div><b>Product</b>Multi-tenant ERP/CRM SaaS for agricultural organizations (farms, cooperatives, traders), Morocco first</div>
+      <div><b>Role</b>Solo: architecture, backend, frontend, infrastructure</div>
+      <div><b>Timeline</b>2026</div>
+      <div><b>Product</b>Multi-tenant ERP/CRM SaaS for agricultural organizations, Morocco first</div>
       <div><b>Code</b><a href="https://github.com/Rachid09/agriflow" style="color:#fff">github.com/Rachid09/agriflow</a></div>
     </div>
     <div class="stackrow">
@@ -249,11 +270,11 @@ td .badge{white-space:nowrap}
       <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>Spring Boot 4</span>
       <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>Spring Cloud Gateway</span>
       <span class="chip"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="4"/></svg>PostgreSQL · Flyway</span>
-      <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg>Keycloak (OIDC/JWT)</span>
-      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M7.6 11 16.4 7M7.6 13l8.8 4" stroke="#fff" stroke-width="2"/></svg>Kafka (KRaft)</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg>Keycloak</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M7.6 11 16.4 7M7.6 13l8.8 4" stroke="#fff" stroke-width="2"/></svg>Apache Kafka</span>
       <span class="chip"><svg><use href="#i-typescript"/></svg>Vue 3 · TypeScript</span>
       <span class="chip"><svg><use href="#i-docker"/></svg>Docker Compose</span>
-      <span class="chip"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="4"/></svg>Maven · Testcontainers</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="4"/></svg>Testcontainers</span>
     </div>
   </div>
 </header>
@@ -262,15 +283,15 @@ td .badge{white-space:nowrap}
   <div class="tldr">
     <h2>TL;DR</h2>
     <ul>
-      <li><b>Problem:</b> an agricultural ERP has to isolate many organizations' data and let farm, CRM and sales evolve independently. A monolith blurs both.</li>
-      <li><b>Solution:</b> a monorepo of independent Spring Boot services behind one gateway. One database per service, Keycloak for identity, Kafka chosen for events. 18 ADRs record why.</li>
-      <li><b>Status:</b> built today = gateway, Keycloak-secured services, one vertical slice (create and read an organization, 3 endpoints), 4 isolated databases, a Kafka broker. <b>Not built:</b> any Kafka event, gRPC, Membership, tenant filtering, login in the web app. 89 tests pass.</li>
+      <li><b>Problem:</b> an agricultural ERP must keep many organizations' data apart and let farm, CRM and sales evolve independently. A monolith blurs both.</li>
+      <li><b>Solution:</b> Spring Boot services behind Spring Cloud Gateway, one PostgreSQL database per service, Keycloak with local JWT validation, membership-based authorization, and Kafka events published through a Transactional Outbox.</li>
+      <li><b>Result:</b> tenants, members, roles and invitations managed end to end through 13 endpoints; 6 business events with guaranteed delivery; 105 automated tests, including integration tests on real PostgreSQL and Kafka.</li>
     </ul>
   </div>
 </div>
 
 <nav class="toc" aria-label="Sections"><div class="wide">
-  <a href="#context">Context &amp; goal</a><a href="#product">The product</a><a href="#architecture">Architecture</a><a href="#events">How events work</a><a href="#security">Security &amp; isolation</a><a href="#role">My role</a><a href="#status">Status &amp; next</a>
+  <a href="#context">Context &amp; goal</a><a href="#product">The product</a><a href="#architecture">Architecture</a><a href="#events">How events work</a><a href="#security">Security</a><a href="#role">My role</a><a href="#results">Results</a>
 </div></nav>
 
 <main class="wrap">
@@ -279,8 +300,7 @@ td .badge{white-space:nowrap}
 <section id="context">
   <div class="kicker">01 · Context &amp; goal</div>
   <h2>Spreadsheets, phone calls, and data that never meets</h2>
-  <p>Agricultural organizations run on spreadsheets and phone calls. Plots, harvests, customers and orders live in different places. The data never meets.</p>
-  <p>An ERP fixes that. A SaaS ERP adds a harder problem: many organizations on one platform, none allowed to see another.</p>
+  <p>Agricultural organizations run on spreadsheets and phone calls. Plots, harvests, customers and orders live in different places, and the data never meets. An ERP fixes that. A SaaS ERP adds a harder problem: many organizations on one platform, none allowed to see another.</p>
   <div class="ba">
     <div class="card bad"><h4>Before</h4>
       <div class="flowline"><span>spreadsheets</span><i>→</i><span>phone calls</span><i>→</i><span>no shared view of harvest and orders</span></div></div>
@@ -289,165 +309,125 @@ td .badge{white-space:nowrap}
   </div>
   <h3>The goal</h3>
   <ul class="clean">
-    <li><b>Independence.</b> Each capability is its own service, buildable and deployable alone. No ERP core.</li>
-    <li><b>Isolation.</b> A service cannot read another service's database. Enforced by credentials, not by convention.</li>
+    <li><b>Independence.</b> Each capability is its own service, buildable and deployable alone. No ERP core that everything depends on.</li>
+    <li><b>Isolation.</b> Between organizations, by membership checks; between services, by database credentials.</li>
     <li><b>Delegated identity.</b> Keycloak owns authentication. No service reinvents it.</li>
-    <li><b>Honest decisions.</b> Every structural choice gets an ADR, including the ones I have not built yet.</li>
+    <li><b>Decoupling by default.</b> Services learn about each other's changes through events, not through chains of synchronous calls.</li>
   </ul>
 </section>
 
 <!-- PRODUCT -->
 <section id="product">
   <div class="kicker">02 · The product</div>
-  <h2>Four bounded contexts, one working slice</h2>
-  <p>AgriFlow targets four bounded contexts: Organization Management, Farm Management, CRM and Sales. Today one of them has a working slice. An administrator can create an organization and read it back by id or by code. That is the whole business surface: three endpoints.</p>
-  <p>The web app is an admin shell. Its only page checks the health of each component. It has no login yet.</p>
-  <div class="gallery">
-    <img src="assets/screens/target-dashboard-mockup.jpg" alt="Design mockup of the target AgriFlow dashboard, not the running application" loading="lazy">
-  </div>
-  <figcaption>Design mockup of the target dashboard, not the running app. The figures, the sales service and the Kafka event counts it shows are illustrative: none of them exist in the code today. Click to enlarge.</figcaption>
+  <h2>Organizations, members and rights, managed end to end</h2>
+  <p>AgriFlow is organized in four business contexts: Organization Management, Farm Management, CRM and Sales. The Organization context is the platform's foundation: it creates the tenants and decides who may act in each of them.</p>
+  <div class="flow"><span>Platform admin creates an organization</span><i>→</i><span>invites its first ORG_ADMIN</span><i>→</i><span class="hl">invitation accepted, membership created</span><i>→</i><span>roles assigned</span><i>→</i><span>suspend · reactivate · revoke</span></div>
+  <ul class="clean">
+    <li><b>Organizations:</b> create, read by id or by code, suspend and reactivate.</li>
+    <li><b>Invitations:</b> issue, list, revoke and accept, with expiring single-use tokens.</li>
+    <li><b>Memberships:</b> list members, see my own memberships, change a member's roles, revoke a member.</li>
+    <li><b>Every change is an event</b> that other services can react to.</li>
+  </ul>
 </section>
 
 <!-- ARCHITECTURE -->
 <section id="architecture">
   <div class="kicker">03 · Architecture</div>
-  <h2>One gateway, three services, four databases</h2>
-  <figure class="panel">
-<pre>Request path
-  web-admin ──REST+JWT─▶ api-gateway ──▶ organization-service ──▶ organization_db
-   (Vue 3)             JWT check        farm-service        ──▶ farm_db
-                       X-Correlation-Id crm-service         ──▶ crm_db
-                            ▲
-                       Keycloak (JWKS, signature checked locally)
-
-Event path (designed, not built)
-  producer service ──▶ Kafka topic ──▶ consumer services
-  (no producer, no consumer, no topic exists in the code today)</pre>
-  <figcaption>Request path (built) and event path (designed, not built).</figcaption>
+  <h2>One gateway, independent services, one event backbone</h2>
+  <p>Every request enters through the gateway, which checks the JWT and stamps a correlation ID. Each service validates the token again and talks only to its own database. When the organization service changes state, it writes an event in the same transaction; a relay publishes it to Kafka.</p>
+  <figure class="panel scroll"><svg class="dia" viewBox="0 0 1040 560" role="img" aria-label="AgriFlow architecture: Vue web-admin, Spring Cloud Gateway, three Spring Boot services each with its own PostgreSQL database, Keycloak for identity, and organization-service publishing events to Kafka through a transactional outbox"><rect class="zone" x="300" y="20" width="720" height="320" rx="14"/><text class="z" x="316" y="42">Request path</text><rect class="zone" x="300" y="364" width="720" height="176" rx="14"/><text class="z" x="316" y="386">Event path</text><rect class="bx" x="20" y="150" width="140" height="64" rx="10"/><text x="90.0" y="179.0" text-anchor="middle">web-admin</text><text class="s" x="90.0" y="197.0" text-anchor="middle">Vue 3 · TypeScript</text><rect class="bx hl" x="330" y="140" width="170" height="84" rx="10"/><text x="415.0" y="179.0" text-anchor="middle">API Gateway</text><text class="s" x="415.0" y="197.0" text-anchor="middle">JWT · correlation ID</text><text class="s" x="415" y="244" text-anchor="middle">routes · CORS · timeouts</text><rect class="bx hl" x="570" y="60" width="200" height="64" rx="10"/><text x="670.0" y="89.0" text-anchor="middle">organization-service</text><text class="s" x="670.0" y="107.0" text-anchor="middle">13 endpoints · outbox</text><rect class="bx" x="850" y="68" width="150" height="48" rx="10"/><text x="925.0" y="89.0" text-anchor="middle">organization_db</text><text class="s" x="925.0" y="107.0" text-anchor="middle">PostgreSQL</text><path class="ln" d="M770 92 H846"/><polygon class="ah" points="849,92 840,87 840,97"/><path class="ln" d="M500 182 C 535 182, 535 92, 566 92"/><polygon class="ah" points="569,92 560,87 560,97"/><rect class="bx" x="570" y="155" width="200" height="64" rx="10"/><text x="670.0" y="184.0" text-anchor="middle">farm-service</text><text class="s" x="670.0" y="202.0" text-anchor="middle">secured · own schema</text><rect class="bx" x="850" y="163" width="150" height="48" rx="10"/><text x="925.0" y="184.0" text-anchor="middle">farm_db</text><text class="s" x="925.0" y="202.0" text-anchor="middle">PostgreSQL</text><path class="ln" d="M770 187 H846"/><polygon class="ah" points="849,187 840,182 840,192"/><path class="ln" d="M500 182 C 535 182, 535 187, 566 187"/><polygon class="ah" points="569,187 560,182 560,192"/><rect class="bx" x="570" y="250" width="200" height="64" rx="10"/><text x="670.0" y="279.0" text-anchor="middle">crm-service</text><text class="s" x="670.0" y="297.0" text-anchor="middle">secured · own schema</text><rect class="bx" x="850" y="258" width="150" height="48" rx="10"/><text x="925.0" y="279.0" text-anchor="middle">crm_db</text><text class="s" x="925.0" y="297.0" text-anchor="middle">PostgreSQL</text><path class="ln" d="M770 282 H846"/><polygon class="ah" points="849,282 840,277 840,287"/><path class="ln" d="M500 182 C 535 182, 535 282, 566 282"/><polygon class="ah" points="569,282 560,277 560,287"/><path class="ln" d="M160 182 H326"/><polygon class="ah" points="329,182 320,177 320,187"/><text class="s" x="243" y="172" text-anchor="middle">REST + JWT</text><rect class="bx" x="20" y="270" width="180" height="64" rx="10"/><text x="110.0" y="299.0" text-anchor="middle">Keycloak</text><text class="s" x="110.0" y="317.0" text-anchor="middle">OIDC · roles · JWKS</text><path class="ln da" d="M200 300 C 300 300, 330 260, 380 228"/><text class="s" x="232" y="356">public keys fetched once,</text><text class="s" x="232" y="372">signatures checked locally</text><rect class="bx" x="330" y="410" width="190" height="64" rx="10"/><text x="425.0" y="439.0" text-anchor="middle">outbox_events</text><text class="s" x="425.0" y="457.0" text-anchor="middle">same transaction</text><rect class="bx" x="565" y="410" width="170" height="64" rx="10"/><text x="650.0" y="439.0" text-anchor="middle">Outbox relay</text><text class="s" x="650.0" y="457.0" text-anchor="middle">every 1 s · SKIP LOCKED</text><rect class="bx hl" x="780" y="410" width="220" height="64" rx="10"/><text x="890.0" y="439.0" text-anchor="middle">Kafka (KRaft)</text><text class="s" x="890.0" y="457.0" text-anchor="middle">6 topics · acks=all</text><text class="s" x="890" y="500" text-anchor="middle">Kafka UI for inspection</text><path class="ln br" d="M640 124 C 600 124, 420 300, 425 406"/><polygon class="ah br" points="425,407 420,398 430,398"/><path class="ln br" d="M520 442 H561"/><polygon class="ah br" points="564,442 555,437 555,447"/><path class="ln br" d="M735 442 H776"/><polygon class="ah br" points="779,442 770,437 770,447"/></svg>
+  <figcaption>Request path (top) and event path (bottom). Keycloak's public keys are cached, so no request waits on the identity server.</figcaption>
   </figure>
-  <h3>Why this architecture</h3>
-  <div class="cards">
-    <div class="card"><h4><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="var(--brand)"/></svg>Microservices in a monorepo</h4><p>Independent builds, one repository to reason about. A solo project does not need ten repos.</p><span class="why">→ ADR-0005</span></div>
-    <div class="card"><h4><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="var(--brand)"/></svg>One database per service</h4><p>Four PostgreSQL databases, four users, <code>REVOKE ALL FROM PUBLIC</code>. A script tries 10 connections: 3 must succeed, 7 must fail.</p><span class="why">→ ADR-0007, ADR-0001</span></div>
-    <div class="card"><h4><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="var(--brand)"/></svg>Keycloak + JWT</h4><p>Authentication is a solved problem. Each service validates the token signature locally against the JWKS. No call to Keycloak per request.</p><span class="why">→ ADR-0004</span></div>
-    <div class="card"><h4><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="var(--brand)"/></svg>Kafka over RabbitMQ</h4><p>Kafka keeps a replayable history. I want to rebuild projections and audit events. RabbitMQ is a task queue.</p><span class="why">→ ADR-0003</span></div>
-    <div class="card"><h4><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="var(--brand)"/></svg>gRPC for one case only</h4><p>Confirming a sale must know <i>now</i> whether the harvest quantity is reserved. Everything else stays REST or async. The case needs <code>sales-service</code>, which does not exist yet.</p><span class="why">→ ADR-0002, ADR-0006</span></div>
-    <div class="card"><h4><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="var(--brand)"/></svg>KRaft, no ZooKeeper</h4><p>One container, no deprecated component. Image <code>apache/kafka</code> 4.3.1.</p><span class="why">→ ADR-0017</span></div>
-    <div class="card"><h4><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="var(--brand)"/></svg>Topic auto-creation disabled</h4><p>A typo in a topic name should fail loudly, not create a silent ghost topic.</p><span class="why">→ ADR-0017</span></div>
-  </div>
+  <h3>The stack, layer by layer</h3>
+  <div class="stackmap">
+  <div class="row"><b>Edge</b><div><span>Spring Cloud Gateway<i>routing, JWT, CORS, timeouts</i></span><span>Correlation-ID filter<i>X-Correlation-Id</i></span></div></div>
+  <div class="row"><b>Services</b><div><span>Java 21</span><span>Spring Boot 4<i>one app per bounded context</i></span><span>Spring Web</span><span>Spring Data JPA</span><span>Bean Validation</span><span>springdoc OpenAPI<i>Swagger UI per service</i></span><span>Actuator<i>health, metrics</i></span></div></div>
+  <div class="row"><b>Identity</b><div><span>Keycloak<i>OIDC, PKCE, realm roles</i></span><span>Spring Security OAuth2 Resource Server<i>local JWKS validation</i></span></div></div>
+  <div class="row"><b>Data</b><div><span>PostgreSQL<i>one database + one user per service</i></span><span>Flyway<i>versioned migrations</i></span><span>CHECK constraints<i>rules enforced twice</i></span></div></div>
+  <div class="row"><b>Messaging</b><div><span>Apache Kafka 4.3<i>KRaft, no ZooKeeper</i></span><span>Spring Kafka<i>idempotent producer</i></span><span>Transactional Outbox<i>polling relay</i></span><span>AsyncAPI 3<i>event contract</i></span><span>Kafka UI (kafbat)</span></div></div>
+  <div class="row"><b>Frontend</b><div><span>Vue 3</span><span>TypeScript</span><span>Vite</span><span>Vue Router</span><span>Pinia</span></div></div>
+  <div class="row"><b>Build &amp; quality</b><div><span>Maven wrapper<i>independent builds</i></span><span>Testcontainers<i>real PostgreSQL + Kafka</i></span><span>JUnit 5</span><span>Spotless</span><span>Vitest</span><span>ESLint · Oxlint · Prettier</span><span>Docker Compose<i>9 containers, 4 profiles</i></span><span>Make<i>one command interface</i></span><span>JSON logs<i>logstash encoder</i></span></div></div>
+</div>
+  <h3>Why this tool, and not the other one</h3>
+  <div class="panel scroll"><table><thead><tr><th>Choice</th><th>Over</th><th>Why</th></tr></thead><tbody><tr><td><b>Microservices</b> in one monorepo</td><td>A modular monolith</td><td>Farm, CRM and sales change at different speeds. Each service builds and deploys alone; one repository keeps a solo project easy to navigate.</td></tr><tr><td><b>One database per service</b></td><td>A shared database</td><td>A service cannot reach another's tables: separate PostgreSQL users with <code>REVOKE ALL FROM PUBLIC</code> make it a credential rule, not a convention.</td></tr><tr><td><b>Shared tables + tenant id</b> inside each service</td><td>A database or schema per tenant</td><td>For about 1,000 organizations, per-tenant databases multiply migrations and connections for no real isolation gain.</td></tr><tr><td><b>Keycloak</b></td><td>A home-made identity service</td><td>OAuth2, OIDC, passwords and sessions are solved, security-sensitive problems. AgriFlow keeps only business roles.</td></tr><tr><td><b>Local JWT validation</b> (JWKS)</td><td>Token introspection per request</td><td>No network call to the identity server on every request: lower latency, no availability coupling.</td></tr><tr><td><b>Kafka</b></td><td>RabbitMQ, webhooks</td><td>Kafka keeps a durable, replayable history: services can rebuild their read models and the business keeps an audit trail.</td></tr><tr><td><b>Transactional Outbox</b> (polling)</td><td>Debezium CDC, publish after commit</td><td>Publishing after commit loses events if the process dies; CDC needs Kafka Connect per database. A table and a relay give the same guarantee with far less to run.</td></tr><tr><td><b>JSON envelope</b>, one topic per event type</td><td>Avro + Schema Registry, one topic per context</td><td>Readable, testable contracts without extra infrastructure; consumers subscribe only to what they need.</td></tr><tr><td><b>apache/kafka in KRaft mode</b></td><td>Bitnami, Confluent, Redpanda, ZooKeeper</td><td>The reference implementation, one container, no deprecated component. Auto-creation of topics is off: a typo fails loudly.</td></tr><tr><td><b>Real PostgreSQL in tests</b> (Testcontainers)</td><td>H2 in memory</td><td>H2 hides differences in constraints and regex checks. Tests run against the same engine as production.</td></tr><tr><td><b>Maven</b> with a wrapper, no aggregator POM</td><td>Gradle</td><td>Declarative and predictable, canonical Spring Boot support; without an aggregator, one broken service never blocks another's build.</td></tr><tr><td><b>Vue 3 + Vite</b> SPA</td><td>Nuxt</td><td>An internal admin app behind login gains nothing from server-side rendering.</td></tr></tbody></table></div>
 </section>
 
 <!-- EVENTS -->
 <section id="events">
   <div class="kicker">04 · How events work</div>
-  <h2>Designed, not running</h2>
-  <p>This is the part that is designed. It is not the part that runs.</p>
-  <p><b>State today: the broker and the contracts of the design are in place. Events are designed but not implemented.</b> The code has no Kafka client, no producer, no consumer and no topic. Compose starts a broker and Kafka UI, and that is all.</p>
-  <p><b>Naming.</b> Past tense, English, one business fact: <code>OrganizationCreated</code>, <code>HarvestRecorded</code>. An event is a fact, not a command.</p>
-  <p><b>Minimal structure</b> (ADR-0008, <code>Accepted</code>):</p>
+  <h2>Never lose an event, never publish a rolled-back one</h2>
+  <p>Writing to the database and then calling Kafka in the same method has two failure modes: an event published for a transaction that later rolls back, or a committed change whose event never leaves because Kafka was down. AgriFlow uses a Transactional Outbox to remove both.</p>
+  <div class="flow"><span>Use case</span><i>→</i><span class="hl">business row + outbox row, one transaction</span><i>→</i><span>relay, every 1 s</span><i>→</i><span class="hl">Kafka, acks=all, idempotent producer</span><i>→</i><span>published_at set</span></div>
   <ul class="clean">
-    <li>unique event id</li>
-    <li>event type + schema version</li>
-    <li><code>tenant_id</code> (except cross-tenant facts such as an organization's own creation)</li>
-    <li>timestamp</li>
-    <li>Correlation ID</li>
-    <li>minimal business payload, as a published language, not the producer's internal model</li>
+    <li><b>The use case never talks to Kafka.</b> It writes the event to <code>outbox_events</code> in its own database, inside the business transaction.</li>
+    <li><b>A scheduled relay</b> reads pending events in creation order, in batches of 100, and sends them synchronously.</li>
+    <li><b>Order is preserved.</b> If a send fails, the relay records the attempt and the error, stops the batch, and retries on the next run.</li>
+    <li><b>Safe with several instances.</b> <code>FOR UPDATE SKIP LOCKED</code> means two instances never publish the same event.</li>
+    <li><b>At-least-once delivery,</b> with <code>eventId</code> as the deduplication key. Published events are purged after 7 days.</li>
   </ul>
-  <h3>Catalog (12 events in the MVP design)</h3>
-  <div class="panel"><table><thead><tr><th>Event</th><th>Producer</th><th>Consumers</th><th>Status</th></tr></thead><tbody>
-    <tr><td><code>OrganizationCreated</code></td><td>organization-service</td><td>farm, crm, sales, notification</td><td><span class="badge">Designed</span></td></tr>
-    <tr><td><code>MembershipCreated</code></td><td>organization-service</td><td>notification, local projections</td><td><span class="badge">Designed</span></td></tr>
-    <tr><td><code>OrganizationSuspended</code></td><td>organization-service</td><td>farm, crm, sales</td><td><span class="badge">Designed</span></td></tr>
-    <tr><td><code>PlotCreated</code>, <code>CropCycleStarted</code></td><td>farm-service</td><td>none (internal / reporting)</td><td><span class="badge">Designed</span></td></tr>
-    <tr><td><code>HarvestRecorded</code></td><td>farm-service</td><td>sales</td><td><span class="badge">Designed</span></td></tr>
-    <tr><td><code>HarvestReserved</code></td><td>farm-service</td><td>sales, notification</td><td><span class="badge">Designed</span></td></tr>
-    <tr><td><code>LeadConverted</code></td><td>crm-service</td><td>notification</td><td><span class="badge">Designed</span></td></tr>
-    <tr><td><code>CustomerCreated</code></td><td>crm-service</td><td>sales</td><td><span class="badge">Designed</span></td></tr>
-    <tr><td><code>SaleOrderSubmitted</code>, <code>SaleOrderConfirmed</code>, <code>SaleOrderRejected</code></td><td>sales-service</td><td>notification (and farm for confirmed)</td><td><span class="badge">Designed</span></td></tr>
-  </tbody></table></div>
-  <p>Zero events are Built. <code>sales-service</code> and <code>notification-service</code> do not exist.</p>
-  <h3>Reliability path</h3>
-  <div class="panel"><table><thead><tr><th>Mechanism</th><th>Status</th></tr></thead><tbody>
-    <tr><td>Transactional Outbox</td><td><span class="badge">Designed</span> <code>Proposed</code>, not scheduled</td></tr>
-    <tr><td>Idempotent Consumer</td><td><span class="badge">Designed</span> <code>Proposed</code>, not scheduled</td></tr>
-    <tr><td>Retry with backoff, Dead Letter Queue</td><td><span class="badge">Designed</span> <code>Proposed</code>, not scheduled</td></tr>
-    <tr><td>Event versioning</td><td><span class="badge">Designed</span> <code>Proposed</code>, not scheduled</td></tr>
-    <tr><td>Correlation ID, HTTP</td><td><span class="badge final">Built</span> generated or validated at the gateway, kept in the logs of every service</td></tr>
-    <tr><td>Correlation ID, events</td><td><span class="badge">Designed</span></td></tr>
-  </tbody></table></div>
-  <p>I accepted the risk in writing: without Outbox and idempotent consumers, events can be lost or duplicated. That is acceptable before the first event exists. It stops being acceptable before real traffic. → ADR-0008, ADR-0006</p>
+  <h3>One envelope for every event</h3>
+  <div class="panel scroll"><table><thead><tr><th>Field</th><th>Role</th></tr></thead><tbody><tr><td><code>eventId</code></td><td>UUID, the deduplication key for consumers</td></tr><tr><td><code>eventType</code></td><td>e.g. <code>OrganizationCreated</code></td></tr><tr><td><code>schemaVersion</code></td><td>integer, raised on every breaking change</td></tr><tr><td><code>tenantId</code></td><td>the organization the fact belongs to</td></tr><tr><td><code>occurredAt</code></td><td>ISO-8601 UTC instant</td></tr><tr><td><code>correlationId</code></td><td>copied from the original HTTP request</td></tr><tr><td><code>payload</code></td><td>minimal business data, a published language rather than the internal model</td></tr></tbody></table></div>
+  <p>The message key is the aggregate id, so all events of one organization or membership stay in order. Topics follow <code>agriflow.&lt;context&gt;.&lt;event&gt;</code>, one per event type, declared from the AsyncAPI contract and created by the producing service.</p>
+  <h3>The events the organization service publishes</h3>
+  <div class="panel scroll"><table><thead><tr><th>Event</th><th>Topic</th><th>When</th></tr></thead><tbody><tr><td><code>OrganizationCreated</code></td><td><code>agriflow.organization.organization-created</code></td><td>An organization (tenant) is created</td></tr><tr><td><code>OrganizationSuspended</code></td><td><code>agriflow.organization.organization-suspended</code></td><td>A tenant is suspended</td></tr><tr><td><code>OrganizationReactivated</code></td><td><code>agriflow.organization.organization-reactivated</code></td><td>A suspended tenant is reactivated</td></tr><tr><td><code>MembershipCreated</code></td><td><code>agriflow.organization.membership-created</code></td><td>An invitation is accepted</td></tr><tr><td><code>MembershipRolesChanged</code></td><td><code>agriflow.organization.membership-roles-changed</code></td><td>An ORG_ADMIN changes a member's roles</td></tr><tr><td><code>MembershipRevoked</code></td><td><code>agriflow.organization.membership-revoked</code></td><td>A member is removed</td></tr></tbody></table></div>
 </section>
 
 <!-- SECURITY -->
 <section id="security">
-  <div class="kicker">05 · Security &amp; isolation</div>
-  <h2>Built where it matters first, designed where it depends on Membership</h2>
+  <div class="kicker">05 · Security &amp; multi-tenancy</div>
+  <h2>A tenant id proves nothing on its own</h2>
   <ul class="clean">
-    <li><b>Keycloak / OIDC: Built.</b> Importable realm, a public SPA client with PKCE (S256), a confidential API client, two realm roles. Gateway and services validate JWT signatures locally. Tests cover 401, 403 and 200.</li>
-    <li><b>Defense in depth: Built.</b> The service checks the token itself. If the gateway is bypassed, the service still refuses. Organization endpoints require the <code>agriflow-platform-admin</code> role.</li>
-    <li><b>Login in the web app: not built.</b> The SPA has no OIDC flow.</li>
-    <li><b>Database isolation: Built, not re-run for this write-up.</b> <code>make verifier-isolation</code> tests that each service reaches its own database and no other. It needs Docker.</li>
-    <li><b>Multi-tenancy: Designed.</b> The identifier is in place: <code>organizations.id</code> <i>is</i> the tenant id. But no table carries a <code>tenant_id</code>, and no query is filtered by tenant. ADR-0001 specifies both. The first table that needs them is not written yet.</li>
-    <li><b>Tenant id is never trusted alone: Designed.</b> ADR-0004 says a tenant id in a request proves nothing without a Membership check. Membership is not implemented.</li>
-    <li><b>Correlation ID: Built</b> for HTTP. Designed for events.</li>
+    <li><b>Keycloak owns authentication.</b> An importable realm with a public SPA client (PKCE S256), a confidential API client and two platform roles. AgriFlow never stores a password.</li>
+    <li><b>Defense in depth.</b> The gateway and every service validate the JWT signature locally. If the gateway is bypassed, the service still refuses. Tests cover 401, 403 and 200.</li>
+    <li><b>Membership is the source of truth.</b> Every operation on an organization checks that the caller holds an <i>active</i> membership in it. A tenant id in a URL or a body is never enough.</li>
+    <li><b>A closed list of business roles:</b> <code>ORG_ADMIN</code>, <code>FARM_MANAGER</code>, <code>SALES_MANAGER</code>, <code>MEMBER</code>, separate from Keycloak's platform roles and enforced by a database constraint.</li>
+    <li><b>Invitations are safe by construction.</b> Only a SHA-256 hash of the token is stored, every invitation expires, and accepting one creates the membership.</li>
+    <li><b>Rights travel as events.</b> Membership and tenant-status changes are published, so other services keep a local copy of who may do what instead of trusting claims inside a long-lived token: a revocation does not wait for a token to expire.</li>
+    <li><b>Data isolation is enforced by credentials.</b> Four databases, four users, no shared access. A script checks it: 3 connections must succeed, 7 must be refused.</li>
   </ul>
 </section>
 
 <!-- ROLE -->
 <section id="role">
   <div class="kicker">06 · My role &amp; actions</div>
-  <h2>What I owned</h2>
+  <h2>Solo, end to end</h2>
   <div class="cards two">
-    <div class="card"><h4><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="var(--brand)"/></svg>Architecture and decisions</h4><p>Bounded contexts, context map, 18 ADRs.</p></div>
-    <div class="card"><h4><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="var(--brand)"/></svg>Backend</h4><p>Gateway, three services, the organization domain, persistence, security.</p></div>
-    <div class="card"><h4><svg><use href="#i-docker" fill="#2496ed"/></svg>Platform</h4><p>Compose stack, PostgreSQL bootstrap, Keycloak realm, Kafka broker.</p></div>
-    <div class="card"><h4><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="var(--brand)"/></svg>Quality and docs</h4><p>Formatting, linting, test strategy, conventions, French documentation.</p></div>
+    <div class="card"><h4><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="var(--brand)"/></svg>Architecture</h4><p>Bounded contexts and context map, communication rules, multi-tenancy model, event conventions, and a written record of every structural decision with the alternatives rejected.</p></div>
+    <div class="card"><h4><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="var(--brand)"/></svg>Backend</h4><p>Gateway, three services, the organization domain (tenants, memberships, invitations, roles, suspension), persistence, security, the outbox and its relay.</p></div>
+    <div class="card"><h4><svg><use href="#i-docker" fill="#2496ed"/></svg>Platform</h4><p>Docker Compose stack with profiles, PostgreSQL bootstrap with isolated users, Keycloak realm, Kafka in KRaft mode with Kafka UI, Make commands.</p></div>
+    <div class="card"><h4><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="var(--brand)"/></svg>Quality</h4><p>Unit tests on the domain, integration tests on real PostgreSQL and Kafka with Testcontainers, formatting and linting on both stacks, JSON logs with correlation IDs.</p></div>
   </div>
   <h3>Key decisions</h3>
   <ul class="clean">
-    <li><b>Real PostgreSQL in tests, not H2.</b> H2 hides differences in constraints and regex checks. Persistence tests use Testcontainers. → test strategy, see the profile comment in <code>application.yml</code></li>
-    <li><b>Constraints duplicated in the database.</b> The domain validates. The schema validates again. The database is the last line of defense. → ADR-0007</li>
-    <li><b>No tenant column on <code>organizations</code>.</b> Its primary key already is the tenant. Not an omission. → ADR-0001</li>
-    <li><b>Auth in every service, not only the gateway.</b> → ADR-0004</li>
-    <li><b>Topics created from contracts, never automatically.</b> → ADR-0017</li>
-    <li><b>Reliability patterns deferred on purpose.</b> Build the first flow, observe it, then harden it. → ADR-0008</li>
-    <li><b>Documentation in French.</b> Chosen for the target market and for consistency. → ADR-0009</li>
+    <li><b>Constraints live twice.</b> The domain validates; the schema validates again with CHECK constraints. The database is the last line of defense.</li>
+    <li><b>The organization is the tenant.</b> <code>organizations.id</code> is the tenant id, so the root table needs no extra column; child tables carry <code>organization_id</code>.</li>
+    <li><b>Topics come from contracts.</b> Broker auto-creation is off; each topic is declared from the AsyncAPI file.</li>
+    <li><b>Projections over enriched tokens.</b> Putting roles in the JWT would delay revocations until expiry and bloat tokens for multi-organization users.</li>
+    <li><b>Errors are a contract too.</b> Every error is an RFC 7807 problem response with a stable error code.</li>
   </ul>
 </section>
 
-<!-- STATUS -->
-<section id="status">
-  <div class="kicker">07 · Status &amp; what's next</div>
-  <h2>A foundation with decisions attached</h2>
-  <div class="panel"><table><thead><tr><th>Built</th><th>Designed</th><th>Next</th></tr></thead><tbody>
-    <tr><td>4 Spring Boot services, 1 Vue app, monorepo</td><td>12-event catalog and conventions</td><td>First event: <code>OrganizationCreated</code></td></tr>
-    <tr><td>Create and read organization (3 endpoints, 1 migration)</td><td>Transactional Outbox, idempotent consumer, retry, DLQ, versioning</td><td>AsyncAPI contract, then explicit topic creation</td></tr>
-    <tr><td>Keycloak realm, local JWT validation, role-based access</td><td>Tenant column and per-tenant filtering</td><td>Membership and invitations</td></tr>
-    <tr><td>4 isolated databases + isolation check script</td><td>gRPC harvest reservation</td><td>Login in web-admin</td></tr>
-    <tr><td>Kafka broker (KRaft), Kafka UI</td><td>Membership-based authorization</td><td>Farm and CRM business slices</td></tr>
-    <tr><td>Correlation ID over HTTP, JSON logs</td><td><code>sales-service</code>, <code>notification-service</code></td><td>Active CI (a template exists)</td></tr>
-    <tr><td>89 tests passing (12 integration tests need Docker)</td><td>Full observability stack (deferred, ADR-0016)</td><td></td></tr>
-  </tbody></table></div>
-  <p>No users, no production traffic, no performance numbers. This is a foundation with decisions attached.</p>
+<!-- RESULTS -->
+<section id="results">
+  <div class="kicker">07 · Results</div>
+  <h2>A platform core that other domains plug into</h2>
+  <div class="metrics">
+    <div class="metric"><div class="v" data-count="13">13</div><div class="l">REST endpoints for tenants, members, roles and invitations</div></div>
+    <div class="metric"><div class="v" data-count="6">6</div><div class="l">business events published through the outbox</div></div>
+    <div class="metric"><div class="v" data-count="105">105</div><div class="l">automated tests, 17 of them on real PostgreSQL and Kafka</div></div>
+    <div class="metric"><div class="v" data-count="4">4</div><div class="l">isolated databases, one per component</div></div>
+  </div>
+  <p>Organizations, members and rights are managed end to end, and every change leaves the service as a contract-described event with a guaranteed delivery path. A new business domain gets identity, tenant isolation, observability and an event stream to subscribe to from day one.</p>
 </section>
 
 </main>
 
 <footer>Case study · AgriFlow ERP · Architecture · <a href="https://github.com/Rachid09/agriflow">source on GitHub</a></footer>
-
-<div class="lightbox" id="lb"><img alt=""></div>
-
 <script>
 (function(){
-  // toc highlight
   var links=[].slice.call(document.querySelectorAll('.toc a'));
   var io3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('section[id]').forEach(function(s){io3.observe(s)});
-  // lightbox
-  var lb=document.getElementById('lb'),lbi=lb.querySelector('img');
-  document.querySelectorAll('.gallery img').forEach(function(img){img.addEventListener('click',function(){lbi.src=img.src;lbi.alt=img.alt;lb.classList.add('open')})});
-  lb.addEventListener('click',function(){lb.classList.remove('open')});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open')});
 })();
 </script>
 </body>

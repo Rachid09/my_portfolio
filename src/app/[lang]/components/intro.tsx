@@ -64,10 +64,13 @@ export default function Intro() {
         animate={{ opacity: 1, y: 0 }}
       >
         <span className="font-bold">Hello, I&apos;m Rachid Ahsoune.</span>{" "}
-        <span className="font-bold">AI Engineer</span> specialised in RAG and
-        agentic AI, with 6+ years of experience integrating AI into complete
-        architectures: back ends in Python, Node.js, Go and Java/Spring Boot,
-        microservices, Kafka, Keycloak and Angular/TypeScript front ends.
+        <span className="font-bold">Senior Full-Stack &amp; AI Engineer</span>{" "}
+        with 6+ years of experience building production SaaS
+        architectures—primarily in TypeScript, Python, and Angular—and the last
+        2+ years focused on applied AI. I take RAG pipelines and agentic
+        workflows from prototype to production, handling everything from vector
+        retrieval and evaluation to the surrounding microservices, auth, and
+        front-end interfaces.
       </motion.h1>
 
       <motion.div
