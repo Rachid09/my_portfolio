@@ -63,10 +63,11 @@ export default function Intro() {
         initial={{ opacity: 0, y: 100 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <span className="font-bold">Hello, I'm Rachid Ahsoune.</span>{" "}
-        <span className="font-bold">AI Full Stack Developer</span> with 6+ years
-        of experience building SaaS products and integrating AI agents, RAG
-        systems and LLM-powered features with Python, FastAPI, React and Node.js.
+        <span className="font-bold">Hello, I&apos;m Rachid Ahsoune.</span>{" "}
+        <span className="font-bold">AI Engineer</span> specialised in RAG and
+        agentic AI, with 6+ years of experience integrating AI into complete
+        architectures: back ends in Python, Node.js, Go and Java/Spring Boot,
+        microservices, Kafka, Keycloak and Angular/TypeScript front ends.
       </motion.h1>
 
       <motion.div
@@ -91,7 +92,7 @@ export default function Intro() {
 
         <a
           className="group bg-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10"
-          href="/Senior-fullstack-engineer.pdf"
+          href="/Rachid_Ahsoune_CV_FR_Java-Angular.pdf"
           download
         >
           My Resume{" "}

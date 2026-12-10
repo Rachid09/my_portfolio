@@ -19,15 +19,17 @@ export default function About() {
     >
       <SectionHeading>About me</SectionHeading>
       <p className="mb-3">
-        I'm an AI Full Stack Developer based in Casablanca, Morocco, with
-        hands-on experience integrating AI systems and LLM-powered features,
-        alongside 6+ years building and delivering SaaS products from end to
-        end. My work includes conversational assistants, custom RAG systems, AI
-        agents and back-office automation. I use Python and FastAPI for AI
-        services, Node.js and NestJS for backend development, and React and
-        Next.js for frontend applications. I get involved early, understand the
-        business context and take ownership of technical decisions through
-        delivery and ongoing improvement.
+        I&apos;m an AI Engineer based in Casablanca, Morocco, specialised in RAG and
+        agentic AI systems in production, with 6+ years of software engineering
+        experience. I design and ship RAG pipelines, LLM agents with function
+        calling and orchestrated AI workflows (Python, FastAPI, LangGraph,
+        Qdrant), and I integrate them into complete application architectures:
+        back ends in Python, Node.js, Go and Java/Spring Boot, microservices and
+        event-driven architecture (Kafka), Keycloak authentication and
+        Angular/TypeScript front ends. I own my features end to end, from
+        gathering requirements to production, on B2B SaaS products, and I am
+        comfortable diagnosing complex technical problems and reviewing my
+        colleagues&apos; code.
         {/* After
         graduating with a degree in{" "}
         <span className="font-medium">Accounting</span>, I decided to pursue my

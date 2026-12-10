@@ -6,7 +6,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 
-type ProjectProps = (typeof projectsData)[number];
+type ProjectProps = (typeof projectsData)[number] & { githubUrl?: string };
 
 export default function Project({
   title,
@@ -14,7 +14,10 @@ export default function Project({
   tags,
   imageUrl,
   projectUrl,
+  githubUrl,
 }: ProjectProps) {
+  // Internal links (case studies) open in the same tab.
+  const target = projectUrl.startsWith("http") ? "_blank" : undefined;
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -37,7 +40,7 @@ export default function Project({
           <a
             className="cursor-pointer  hover:underline"
             href={projectUrl}
-            target="_blank"
+            target={target}
           >
             <h3 className="text-2xl font-semibold">{title}</h3>
           </a>
@@ -45,6 +48,16 @@ export default function Project({
           <p className="my-2 leading-relaxed text-gray-700 dark:text-white/70 text-sm">
             {description}
           </p>
+          {githubUrl && (
+            <p className="flex gap-4 text-sm font-medium">
+              <a className="underline hover:no-underline" href={projectUrl}>
+                Case study →
+              </a>
+              <a className="underline hover:no-underline" href={githubUrl} target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+              </a>
+            </p>
+          )}
           <ul className="flex flex-wrap mt-4 gap-2 sm:mt-auto">
             {tags.map((tag, index) => (
               <li
@@ -57,7 +70,7 @@ export default function Project({
           </ul>
         </div>
 
-        <a href={projectUrl} target="_blank">
+        <a href={projectUrl} target={target}>
           <Image
             src={imageUrl}
             alt="Project I worked on"

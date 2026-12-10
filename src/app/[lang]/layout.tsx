@@ -13,23 +13,23 @@ import ThemeContextProvider from "./context/theme-context";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rachidahsoune.site"),
-  title: "Rachid Ahsoune | AI Full Stack Developer",
+  title: "Rachid Ahsoune | AI Engineer",
   description:
-    "AI Full Stack Developer based in Casablanca, building SaaS products, AI agents and RAG systems with Python, FastAPI, React, Next.js and Node.js.",
+    "AI Engineer based in Casablanca, specialised in RAG and agentic AI, integrating AI into complete architectures: Python, Node.js, Go and Java/Spring Boot back ends, microservices, Kafka, Keycloak and Angular/TypeScript front ends.",
   alternates: { canonical: "https://rachidahsoune.site" },
   openGraph: {
-    title: "Rachid Ahsoune | AI Full Stack Developer",
+    title: "Rachid Ahsoune | AI Engineer",
     description:
-      "AI Full Stack Developer based in Casablanca, building SaaS products, AI agents and RAG systems with Python, FastAPI, React, Next.js and Node.js.",
+      "AI Engineer based in Casablanca, specialised in RAG and agentic AI, integrating AI into complete architectures: Python, Node.js, Go and Java/Spring Boot back ends, microservices, Kafka, Keycloak and Angular/TypeScript front ends.",
     url: "https://rachidahsoune.site",
     siteName: "Rachid Ahsoune",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Rachid Ahsoune | AI Full Stack Developer",
+    title: "Rachid Ahsoune | AI Engineer",
     description:
-      "AI Full Stack Developer based in Casablanca, building SaaS products, AI agents and RAG systems with Python, FastAPI, React, Next.js and Node.js.",
+      "AI Engineer based in Casablanca, specialised in RAG and agentic AI, integrating AI into complete architectures: Python, Node.js, Go and Java/Spring Boot back ends, microservices, Kafka, Keycloak and Angular/TypeScript front ends.",
   },
 };
 

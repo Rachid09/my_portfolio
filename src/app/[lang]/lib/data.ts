@@ -8,7 +8,8 @@ import dreebz from "../../../../public/dreebz.png";
 import harx from "../../../../public/harx-1.png";
 import animo from "../../../../public/animo-1.png";
 import getmanagerScreen from "../../../../public/getmanager-screen.png";
-import { FaVuejs } from "react-icons/fa";
+import { FaAngular } from "react-icons/fa";
+import agriflowThumb from "../../../../public/case-studies/agriflow/thumb.png";
 
 export const links = [
   {
@@ -57,6 +58,17 @@ export const links = [
 
 // Static case studies served from public/case-studies/<slug>/ (newest first).
 export const caseStudiesData = [
+  {
+    slug: "agriflow",
+    title:
+      "AgriFlow: a multi-tenant ERP/CRM for agricultural organizations, built as microservices",
+    summary:
+      "How I built the foundation of AgriFlow: a multi-tenant ERP/CRM for agricultural organizations as Spring Boot microservices, with one database per service and Keycloak, a Kafka event layer designed but not built yet, and 18 ADRs.",
+    timeline: "In progress",
+    role: "Solo, personal project",
+    tags: ["Microservices", "Spring Boot", "Keycloak", "Architecture"],
+    thumbnail: "/case-studies/agriflow/thumb.png",
+  },
   {
     slug: "regrag",
     title: "RegRAG: cited answers from ADGM financial regulation",
@@ -113,34 +125,41 @@ export const caseStudiesData = [
 
 export const experiencesData = [
   {
-    title: "AI Full Stack Developer — SecDojo",
+    title: "AI Engineer — SecDojo",
     location: "Casablanca, Morocco",
     description: [
-      "Developed a Python/FastAPI AI backend for Cyberlab and Cyberlearn, integrating OpenAI and Google GenAI with chat and file-upload APIs, conversation history and responses streamed through SSE (Server-Sent Events).",
-      "Built an autonomous assistant using Gemini and function calling, connected to business APIs to recommend labs (hands-on cybersecurity exercises), provide contextual hints and guide users through their learning journey.",
-      "Created a semantic search index from lab data and technical documentation, generating OpenAI embeddings and indexing them with metadata in Qdrant (a vector database) to support a custom RAG (Retrieval-Augmented Generation) system.",
-      "Automated the analysis of labs (hands-on cybersecurity exercises) and their write-ups (technical documentation) using Python and LangGraph to suggest mappings to MITRE ATT&CK (a knowledge base of adversary tactics and techniques) and NIST NICE (a framework describing cybersecurity roles and skills), with lab creation team validation before saving the results in the back office.",
-      "Orchestrated long-running back-office processes with n8n and Celery/RabbitMQ, using workflows that call business APIs, separate processing queues, task-status tracking and result delivery through APIs and SSE.",
-      "Led frontend architecture for three SecDojo SaaS platforms—Cyberlab, Cyberlearn and CyberAwareness—using React and Next.js, from design through production delivery.",
-      "Developed Sekops with NestJS and Next.js, orchestrating security scanners in parallel with BullMQ/Redis, from repository cloning to vulnerability detection and tracking results by commit.",
-      "Implemented GitLab CI/CD pipelines with tests, static analysis and vulnerable-dependency checks, blocking deployments that failed quality and security checks.",
+      "Created a semantic search index from cybersecurity labs and technical documentation, generating OpenAI embeddings and indexing them with metadata in Qdrant (a vector database) to feed a custom RAG (Retrieval-Augmented Generation) pipeline that gives AI assistants the right context.",
+      "Built an autonomous agent with Gemini and function calling, connected to business APIs, to recommend labs (hands-on cybersecurity exercises), give contextual hints and guide users through their learning journey.",
+      "Designed Intelligent Pathways for B2B clients: Gemini maps a training goal to MITRE ATT&CK and NIST NICE, and only the courses and labs mapped to those frameworks are proposed in an editable pathway. Recommendation precision rose from 32% to 93%.",
+      "Built an AI output review pipeline with human validation using Python and LangGraph: the workflow analyses labs and their write-ups (technical documentation) to suggest mappings to MITRE ATT&CK (adversary techniques) and NIST NICE (cybersecurity roles and skills), and lab authors review, correct and approve each mapping before it is saved in the back office.",
+      "Developed the Python/FastAPI AI backend for Cyberlab and Cyberlearn: OpenAI and Google GenAI integration, chat and file-upload APIs, conversation history, structured outputs and SSE streaming, with Redis caching of the most requested data to reduce database load.",
+      "Orchestrated long-running AI and back-office jobs with n8n and Celery/RabbitMQ: workflows calling business APIs, separate queues by workload, task tracking, automatic retries and results delivered through APIs and SSE.",
+      "Developed Sekops (sekops.com) with NestJS and Next.js, orchestrating security scanners in parallel with BullMQ/Redis from repository cloning to vulnerability tracking by commit, and set up GitLab CI/CD pipelines (tests, static analysis, vulnerable-dependency checks) that block non-compliant deployments.",
+      "Led the rewrite of the events module from PHP (Laravel) to Go to handle thousands of concurrent connections (2,000 to 10,000 users) during live cybersecurity competitions, significantly improving API latency and reducing server load.",
     ],
     icon: React.createElement(CgWorkAlt),
     date: "Jan 2024 – Present",
   },
   {
-    title: "Front-End Engineer — Sekera Group",
+    title: "MSc Data Science & Artificial Intelligence Engineering — Université Sidi Mohamed Ben Abdellah",
+    location: "Fès, Morocco",
+    description: "Master's degree in data science and artificial intelligence engineering, in progress.",
+    icon: React.createElement(LuGraduationCap),
+    date: "2026 – Present",
+  },
+  {
+    title: "Software Engineer — Sekera",
     location: "Casablanca, Morocco",
     description:
-      "Led Vue.js and TypeScript architecture across three SecDojo SaaS platforms (Cyberlab, Cyberlearn, CyberAwareness). Developed landing pages in close collaboration with the UI/UX designer, built and maintained the Vue.js internal back-office with a Node.js (NestJS) backend, and guided front-end interns through onboarding and code reviews.",
-    icon: React.createElement(FaVuejs),
+      "Led the front-end architecture of SecDojo's three SaaS platforms (Cyberlab, Cyberlearn, CyberAwareness) in Angular and TypeScript, from design to production. Implemented single sign-on (SSO) on the back end with Keycloak (OAuth2 / OpenID Connect). Built SecDojo's internal back-office in Angular across several platform releases, integrated the front-end design system, split work through the GitLab kanban, reviewed the team's contributions and built responsive landing pages with the UI/UX team.",
+    icon: React.createElement(FaAngular),
     date: "Feb 2023 – Jan 2024",
   },
   {
-    title: "Full-Stack Developer — Digital Partnership Group",
+    title: "Full-Stack Developer — Digital Partnership",
     location: "Casablanca, Morocco",
     description:
-      "Worked in a 5-person team building SaaS and enterprise web applications for national clients using Laravel, PHP, JavaScript, Svelte.js and React. Delivered multiple client projects from design handoff to production.",
+      "Contributed to Harx.ai, a platform connecting traders and companies to sell services and products (React and Material UI front end, commission system on sales). Built management interfaces and back-offices in React with AG Grid for complex data grids, a Node.js (NestJS) business back-office and an SEO audit platform in React and NestJS. Part of the 3-developer team that fully rebuilt GetManager (getmanager.ma), a B2B SaaS ERP in Node.js (NestJS) and React covering HR, accounting, inventory, sales and project management, used by 280+ companies and 1,000 users.",
     icon: React.createElement(CgWorkAlt),
     date: "Aug 2021 – Jan 2023",
   },
@@ -148,26 +167,35 @@ export const experiencesData = [
     title: "BSc Computer Science — FSTM",
     location: "Mohammedia, Morocco",
     description:
-      "Bachelor's in Computer Science covering networking, web development, project management and cybersecurity fundamentals.",
+      "Bachelor's in Computer Science (Informatique, Réseaux, Multimédia) covering networking, web development, project management and cybersecurity fundamentals.",
     icon: React.createElement(LuGraduationCap),
     date: "2018 – 2021",
   },
   {
-    title: "Intern Full-Stack Developer — Digital Partnership Group",
+    title: "Intern Developer — Digital Partnership",
     location: "Casablanca, Morocco",
     description:
-      "Built responsive web interfaces from UI mockups using HTML, CSS and modern layout techniques. Developed UI components for Burger King's internal customer service platform, implemented REST APIs in Laravel, and migrated legacy jQuery applications to React.",
+      "Built user interfaces for Burger King's internal customer service platform, implemented RESTful APIs in Node.js (NestJS) and migrated jQuery applications to React.",
     icon: React.createElement(LuGraduationCap),
-    date: "2020",
+    date: "Jul 2020 – Nov 2020",
   },
 ] as const;
 
 export const projectsData = [
   {
+    title: "AgriFlow ERP (in progress)",
+    description:
+      "Personal project, in progress: the foundation of a multi-tenant ERP/CRM for agricultural organizations as Java 21 / Spring Boot microservices. API gateway, Organization, Farm and CRM services, one PostgreSQL database per service, Keycloak (OAuth2 / OIDC). A Kafka broker is configured and a 12-event catalog is designed; producers and consumers are still to be implemented.",
+    tags: ["Java 21", "Spring Boot", "Microservices", "Keycloak", "PostgreSQL", "Kafka (broker only)", "Docker Compose", "Vue 3"],
+    imageUrl: agriflowThumb,
+    projectUrl: "/case-studies/agriflow/",
+    githubUrl: "https://github.com/Rachid09/agriflow",
+  },
+  {
     title: "SecDojo",
     description:
-      "Developed AI services and frontend features for Cyberlab, Cyberlearn and CyberAwareness, combining Python/FastAPI, OpenAI and Gemini integrations, Qdrant-based semantic indexing and AI-assisted back-office workflows with React and Next.js interfaces.",
-    tags: ["Python", "FastAPI", "React", "Next.js", "OpenAI", "Gemini", "Qdrant", "LangGraph", "n8n"],
+      "Developed AI services and front-end features for Cyberlab, Cyberlearn and CyberAwareness, combining Python/FastAPI, OpenAI and Gemini integrations, Qdrant-based semantic indexing and AI-assisted back-office workflows with Angular and TypeScript interfaces and Keycloak single sign-on.",
+    tags: ["Python", "FastAPI", "Angular", "TypeScript", "OpenAI", "Gemini", "Qdrant", "LangGraph", "n8n", "Keycloak"],
     imageUrl: cyberlabScreen,
     projectUrl: "https://sec-dojo.com",
   },
@@ -182,8 +210,8 @@ export const projectsData = [
   {
     title: "Harx.ai",
     description:
-      "AI-powered Transaction-as-a-Service platform connecting businesses to a global network of 60,000+ certified agents. Built the frontend in SvelteKit, covering the company-facing dashboard, rep management interface, gig posting flows and the public landing pages.",
-    tags: ["Svelte", "SvelteKit", "Scss", "Node.js", "MongoDb"],
+      "Platform connecting traders and companies to sell services and products. Built the interface in React and Material UI, including a commission system on sales.",
+    tags: ["React", "Material UI", "Node.js"],
     imageUrl: harx,
     projectUrl: "https://harx.ai",
   },
@@ -206,8 +234,8 @@ export const projectsData = [
   {
     title: "GetManager",
     description:
-      "Contributed to rebuilding GetManager (getmanager.ma) from scratch as part of a 3-person team, developing a B2B SaaS ERP platform covering HR management, accounting, inventory, commercial operations and project management. The platform serves companies and users across Morocco.",
-    tags: ["Laravel", "Vue.js", "MySQL", "REST APIs", "PHP"],
+      "Contributed to the complete rebuild of GetManager (getmanager.ma) in a team of 3 developers: a B2B SaaS ERP in Node.js (NestJS) and React covering HR, accounting, inventory, sales operations and project and task management, used by 280+ companies and 1,000 users.",
+    tags: ["Node.js", "NestJS", "React", "REST APIs"],
     imageUrl: getmanagerScreen,
     projectUrl: "https://getmanager.ma",
   },
@@ -215,10 +243,10 @@ export const projectsData = [
 
 export const skillsData = [
   { group: "AI / GenAI", skills: ["OpenAI API", "Google GenAI / Gemini", "LLM integration", "RAG", "Embeddings", "Vector stores", "Qdrant", "LangChain", "LangGraph", "Langfuse", "AI agents", "Function calling / tool calling", "Model Context Protocol (MCP)", "Pandas", "Scikit-learn"] },
-  { group: "Backend", skills: ["Python", "FastAPI", "Node.js", "NestJS", "Express.js", "REST APIs", "GraphQL", "SSE", "Celery", "RabbitMQ", "BullMQ", "Redis", "TypeORM", "Prisma", "Passport.js / JWT", "Keycloak"] },
-  { group: "Frontend", skills: ["React", "Next.js", "TypeScript", "JavaScript", "Redux Toolkit", "React Query / TanStack Query", "shadcn/ui", "Radix UI", "Framer Motion", "Tailwind CSS", "Sass/SCSS", "HTML5", "CSS3"] },
+  { group: "Backend", skills: ["Python", "FastAPI", "Node.js", "NestJS", "Express.js", "REST APIs", "GraphQL", "SSE", "Celery", "RabbitMQ", "BullMQ", "Redis (caching)", "TypeORM", "Prisma", "Passport.js / JWT", "Keycloak (OAuth2 / OIDC, SSO)", "Java (Spring Boot)", "Microservices architecture", "Apache Kafka", "gRPC"] },
+  { group: "Frontend", skills: ["Angular", "Angular Router", "Reactive Forms", "RxJS", "NgRx", "React", "Next.js", "TypeScript", "JavaScript", "Redux Toolkit", "React Query / TanStack Query", "shadcn/ui", "Radix UI", "Framer Motion", "Tailwind CSS", "Sass/SCSS", "HTML5", "CSS3"] },
   { group: "Databases and search", skills: ["PostgreSQL", "pgvector", "MySQL", "MongoDB", "Supabase", "Redis", "Qdrant", "Elasticsearch", "Algolia"] },
-  { group: "Automation, DevOps and cloud", skills: ["n8n", "Docker", "Docker Compose", "Git", "GitLab CI/CD", "Terraform", "Unix/Linux", "AWS", "Microsoft Azure"] },
+  { group: "Automation, DevOps and cloud", skills: ["n8n", "Docker", "Docker Compose", "Git", "GitLab CI/CD", "Terraform", "Maven", "Unix/Linux", "AWS", "Microsoft Azure"] },
   { group: "Testing and quality", skills: ["Vitest", "Playwright", "Cypress", "SonarQube"] },
   { group: "Additional", skills: ["Go", "Java", "Spring Boot", "PHP", "Laravel", "Vue.js"] },
 /*

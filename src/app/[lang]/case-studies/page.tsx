@@ -5,7 +5,7 @@ import SetActiveSection from "../components/set-active-section";
 import { caseStudiesData } from "../lib/data";
 
 const description =
-  "Case studies of AI systems I designed and shipped: RAG assistants, AI agents, LLM guardrails and evaluation.";
+  "Case studies of AI systems and software architecture I designed and built: RAG assistants, AI agents, LLM guardrails, evaluation and microservices.";
 
 export const metadata: Metadata = {
   title: "Case studies | Rachid Ahsoune",
