@@ -19,17 +19,15 @@ export default function About() {
     >
       <SectionHeading>About me</SectionHeading>
       <p className="mb-3">
-        I&apos;m an AI Engineer based in Casablanca, Morocco, specialised in RAG and
-        agentic AI systems in production, with 6+ years of software engineering
-        experience. I design and ship RAG pipelines, LLM agents with function
-        calling and orchestrated AI workflows (Python, FastAPI, LangGraph,
-        Qdrant), and I integrate them into complete application architectures:
-        back ends in Python, Node.js, Go and Java/Spring Boot, microservices and
-        event-driven architecture (Kafka), Keycloak authentication and
-        Angular/TypeScript front ends. I own my features end to end, from
-        gathering requirements to production, on B2B SaaS products, and I am
-        comfortable diagnosing complex technical problems and reviewing my
-        colleagues&apos; code.
+        I&apos;m a Senior Full-Stack & AI Engineer based in Casablanca with 6+ years
+        of experience building B2B SaaS products. Over the last few years, my
+        focus has shifted to taking RAG pipelines and agentic AI systems from
+        prototype to production using Python, FastAPI, LangGraph, and Qdrant.
+        Because of my background in full-stack and backend systems, I don&apos;t just
+        build isolated AI models. I integrate them into complete, scalable
+        architectures using Go, Java/Spring Boot, microservices, and
+        Angular/TypeScript, owning features from initial architecture through to
+        production.
         {/* After
         graduating with a degree in{" "}
         <span className="font-medium">Accounting</span>, I decided to pursue my
