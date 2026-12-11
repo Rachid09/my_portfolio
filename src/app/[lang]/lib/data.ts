@@ -63,7 +63,7 @@ export const caseStudiesData = [
     title:
       "AgriFlow: a multi-tenant ERP platform for agricultural organizations, built as event-driven microservices",
     summary:
-      "How I built AgriFlow: a multi-tenant ERP platform for farms, cooperatives and traders, as Spring Boot microservices with one database per service, Keycloak identity, and a Kafka event backbone fed by a Transactional Outbox.",
+      "How I built AgriFlow: a multi-tenant ERP for farms, cooperatives and traders. Organization, farm and CRM services in Spring Boot, one database per service, Keycloak identity, and Kafka events with outboxes, idempotent consumers and dead-letter topics.",
     timeline: "2026",
     role: "Solo, personal project",
     tags: ["Microservices", "Spring Boot", "Kafka", "Keycloak"],
@@ -185,7 +185,7 @@ export const projectsData = [
   {
     title: "AgriFlow ERP",
     description:
-      "Multi-tenant ERP platform for agricultural organizations, built as Java 21 / Spring Boot microservices behind Spring Cloud Gateway: one PostgreSQL database per service, Keycloak (OAuth2 / OIDC), membership-based roles and invitations, and Kafka events published through a Transactional Outbox.",
+      "Multi-tenant ERP for agricultural organizations, built as Java 21 / Spring Boot microservices behind Spring Cloud Gateway: organization (members, roles, invitations), farm (plots, crop cycles, harvests) and CRM (leads, customers) services, one PostgreSQL database each, Keycloak (OAuth2 / OIDC), and Kafka events with transactional outboxes and idempotent consumers.",
     tags: ["Java 21", "Spring Boot", "Microservices", "Kafka", "Keycloak", "PostgreSQL", "Testcontainers"],
     imageUrl: agriflowThumb,
     projectUrl: "/case-studies/agriflow/",
