@@ -59,27 +59,6 @@ export const links = [
 // Static case studies served from public/case-studies/<slug>/ (newest first).
 export const caseStudiesData = [
   {
-    slug: "agriflow",
-    title:
-      "AgriFlow: a multi-tenant ERP platform for agricultural organizations, built as event-driven microservices",
-    summary:
-      "How I built AgriFlow: a multi-tenant ERP for farms, cooperatives and traders. Organization, farm and CRM services in Spring Boot, one database per service, Keycloak identity, and Kafka events with outboxes, idempotent consumers and dead-letter topics.",
-    timeline: "2026",
-    role: "Solo, personal project",
-    tags: ["Microservices", "Spring Boot", "Kafka", "Keycloak"],
-    thumbnail: "/case-studies/agriflow/thumb.png",
-  },
-  {
-    slug: "regrag",
-    title: "RegRAG: cited answers from ADGM financial regulation",
-    summary:
-      "How I built RegRAG: question answering over 40 ADGM rulebooks with exact passage citations, refusals, a LangGraph pipeline on Gemini, and an evaluation on the ObliQA dataset's own labels.",
-    timeline: "Nov 2026",
-    role: "Solo, open-source",
-    tags: ["RAG", "BM25", "LangGraph", "Evaluation"],
-    thumbnail: "/case-studies/regrag/thumb.png",
-  },
-  {
     slug: "dojo-wizard-rag",
     title: "Dojo Wizard: a guarded, read-only RAG assistant for SecDojo",
     summary:
@@ -120,6 +99,27 @@ export const caseStudiesData = [
     role: "Feature owner",
     tags: ["Structured output", "Recommenders", "Guardrails"],
     thumbnail: "/case-studies/intelligent-pathways/thumb.png",
+  },
+  {
+    slug: "agriflow",
+    title:
+      "AgriFlow: a multi-tenant ERP platform for agricultural organizations, built as event-driven microservices",
+    summary:
+      "How I built AgriFlow: a multi-tenant ERP for farms, cooperatives and traders. Organization, farm and CRM services in Spring Boot, one database per service, Keycloak identity, and Kafka events with outboxes, idempotent consumers and dead-letter topics.",
+    timeline: "2026",
+    role: "Solo, personal project",
+    tags: ["Microservices", "Spring Boot", "Kafka", "Keycloak"],
+    thumbnail: "/case-studies/agriflow/thumb.png",
+  },
+  {
+    slug: "regrag",
+    title: "RegRAG: cited answers from ADGM financial regulation",
+    summary:
+      "How I built RegRAG: question answering over 40 ADGM rulebooks with exact passage citations, refusals, a LangGraph pipeline on Gemini, and an evaluation on the ObliQA dataset's own labels.",
+    timeline: "Nov 2026",
+    role: "Solo, open-source",
+    tags: ["RAG", "BM25", "LangGraph", "Evaluation"],
+    thumbnail: "/case-studies/regrag/thumb.png",
   },
 ] as const;
 
@@ -183,26 +183,26 @@ export const experiencesData = [
 
 export const projectsData = [
   {
+    title: "SecDojo",
+    description:
+      "AI services and front-end features for Cyberlab, Cyberlearn and CyberAwareness: Python/FastAPI with OpenAI and Gemini, Qdrant semantic search, and Angular interfaces with Keycloak SSO.",
+    tags: ["Python", "FastAPI", "Angular", "TypeScript", "OpenAI", "Gemini", "Qdrant", "LangGraph", "n8n", "Keycloak"],
+    imageUrl: cyberlabScreen,
+    projectUrl: "https://sec-dojo.com",
+  },
+  {
     title: "AgriFlow ERP",
     description:
-      "Multi-tenant ERP for agricultural organizations, built as Java 21 / Spring Boot microservices behind Spring Cloud Gateway: organization (members, roles, invitations), farm (plots, crop cycles, harvests) and CRM (leads, customers) services, one PostgreSQL database each, Keycloak (OAuth2 / OIDC), and Kafka events with transactional outboxes and idempotent consumers.",
+      "Multi-tenant ERP for agricultural organizations: organization, farm and CRM microservices in Spring Boot, one PostgreSQL database each, Keycloak identity and Kafka events with transactional outboxes.",
     tags: ["Java 21", "Spring Boot", "Microservices", "Kafka", "Keycloak", "PostgreSQL", "Testcontainers"],
     imageUrl: agriflowThumb,
     projectUrl: "/case-studies/agriflow/",
     githubUrl: "https://github.com/Rachid09/agriflow",
   },
   {
-    title: "SecDojo",
-    description:
-      "Developed AI services and front-end features for Cyberlab, Cyberlearn and CyberAwareness, combining Python/FastAPI, OpenAI and Gemini integrations, Qdrant-based semantic indexing and AI-assisted back-office workflows with Angular and TypeScript interfaces and Keycloak single sign-on.",
-    tags: ["Python", "FastAPI", "Angular", "TypeScript", "OpenAI", "Gemini", "Qdrant", "LangGraph", "n8n", "Keycloak"],
-    imageUrl: cyberlabScreen,
-    projectUrl: "https://sec-dojo.com",
-  },
-  {
     title: "Sekops",
     description:
-      "Built an application security platform with a NestJS backend and Next.js interface, coordinating security scanners through BullMQ and Redis to detect vulnerabilities and track findings by repository commit.",
+      "Application security platform in NestJS and Next.js, running security scanners through BullMQ and Redis and tracking findings by repository commit.",
     tags: ["NestJS", "Next.js", "BullMQ", "Redis", "PostgreSQL", "Docker", "OWASP", "Semgrep"],
     imageUrl: sekopsScreen,
     projectUrl: "https://sekops.com",
@@ -234,7 +234,7 @@ export const projectsData = [
   {
     title: "GetManager",
     description:
-      "Contributed to the complete rebuild of GetManager (getmanager.ma) in a team of 3 developers: a B2B SaaS ERP in Node.js (NestJS) and React covering HR, accounting, inventory, sales operations and project and task management, used by 280+ companies and 1,000 users.",
+      "Rebuilt GetManager in a team of 3: a B2B SaaS ERP in NestJS and React covering HR, accounting, inventory, sales and projects, used by 280+ companies.",
     tags: ["Node.js", "NestJS", "React", "REST APIs"],
     imageUrl: getmanagerScreen,
     projectUrl: "https://getmanager.ma",
